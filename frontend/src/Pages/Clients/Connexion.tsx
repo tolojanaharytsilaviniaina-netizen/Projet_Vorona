@@ -2,10 +2,10 @@ import { useState, type FormEvent } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '../Auth/AuthContext';
 import { AuthLayout } from '../../assets/components/Utilisateur/AuthLayout';
-// import { BadgeEtape } from '../../assets/components/Utilisateur/BadgeEtape';
+import { BadgeEtape } from '../../assets/components/Utilisateur/BadgeEtape';
 import { Button } from '../../assets/components/Utilisateur/Button';
 import { ChampTexte } from '../../assets/components/Utilisateur/ChampTexte';
-// import { IconeOeil } from '../../assets/components/Utilisateur/IconeOeil';
+import { IconeOeil } from '../../assets/components/Utilisateur/IconeOeil';
 import { ListeEtapes } from '../../assets/components/Utilisateur/ListeEtapes';
 
 const ETAPES = [
@@ -68,6 +68,7 @@ export default function Connexion() {
       >
         <div className="flex items-center justify-between gap-4">
           <h2 className="text-3xl font-bold text-oxford lg:text-4xl">Accédez à votre espace</h2>
+          <BadgeEtape actuelle={3} total={3} />
         </div>
 
         {erreur && (
@@ -102,18 +103,18 @@ export default function Connexion() {
                 aria-label={visible ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
                 className="text-oxford/60 hover:text-cardinal"
               >
-                {/* <IconeOeil barre={visible} /> */}
+                <IconeOeil barre={visible} />
               </button>
             }
           />
 
           <div className="mt-2 text-right">
-            <button
-              type="button"
+            <Link
+              to="/mot-de-passe-oublie"
               className="text-sm font-semibold text-oxford underline hover:text-cardinal"
             >
               Mot de passe oublié ?
-            </button>
+            </Link>
           </div>
         </div>
 

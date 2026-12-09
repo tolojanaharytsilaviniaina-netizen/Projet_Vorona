@@ -4,6 +4,9 @@ import { authentifie } from '../middlewares/auth';
 const router = Router();
 
 router.post('/connexion', authController.connexion);
-router.get('/profil', authentifie, authController.profil);
+router.post('/mot-de-passe-oublie', authController.motDePasseOublie);
+router.post('/reinitialiser-mot-de-passe', authController.reinitialiserMotDePasse);
 
+
+router.get('/profil', authentifie, authController.profil);
 export default router; 
