@@ -1,0 +1,214 @@
+## Installer les dépendances
+npm install typeorm pg reflect-metadata dotenv
+npm install -D @types/node
+
+
+## email d'entreprise :
+vorona.agency.mg@gmail.com
+## mdp :
+vorona20;
+git log --oneline --graph --all
+
+
+## 
+npm install express cors bcryptjs jsonwebtoken zod
+npm install -D @types/express @types/cors @types/bcryptjs @types/jsonwebtoken
+
+
+
+
+## CreateContext : crer canal (vide)
+## Provideur : distributeur
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+## Service :
+ id , nom
+ 1 , Refonte site web 
+ 3, site vitrine
+ 4, Branding and logo 
+## role :
+id , code , nom
+1 , "ADMIN" , "admin"
+un seul admin
+2 , "CLIENT" , "clients"
+3 , "EQUIPE" , "Equipe"
+
+## admin :
+id , nom , code 
+
+## Groupe_Equipe :
+id , numero_Groupe , nom
+
+## Equipe :
+id , id_GE ,nom_groupe_equipe , nom 
+
+
+## Client :
+id , numero_utilisateur , emails , nom , prenom ,mot_de_passe , numero_telephone , service ,
+1 , UTL001 , 1 , admin@gmail.com , "Nancia" , "Tsilaviniaina" , "hachée" , 038 94 597 60 , 1
+
+## invitation
+id , eamil , status (valié ou non) , Expirer-le , crez_par , id_Role , utilisée le , jetons_hachée , id_Service , 2
+1 , Nancia@gmail.com , validé , 20/12/2026 (1mois) , Admin Nancia , 30/11/2026 , hkjit12   (Si validé il est Utilisateur)
+
+## Projet 
+id  nom_projet ,   numero_projet , date_debut , d   te_fin , id_Utilisateur , lien pre_prod , Etat , créez-le , créer marque pret le , pre prod maj le (date)
+
+## Affectation _Projet-Equipe :
+id , id_Equipe , id_Projet 
+
+## Etape :
+id , nom , id_projet , ordre 
+
+## Tache 
+  id    id_projet   identifiant_import  id_etape   libelle  id_responsable   statut     visible_client   archivee  maj_le   
+
+## type MIME 
+est une étiquette standard qui dit quel genre de fichier c'est : une image PNG, une image JPEG, un PDF, etc ....
+
+## demande_modification_client 
+id_DC , description , date de demande ,id_projet
+
+## Demande_de_modification
+id_DM , id_DC(foreign key id_DC) , Cout , delai_jour , chifrée_par , decidé_par , décidé_le
+
+
+## mode 
+id , nom 
+1 , visio
+1 , présentiel
+
+## rendez_vous 
+id , id_projet , id_mode , lien , debut , annule , créer_par , creer_le 
+1 ,     1 ,         1 ,    /.// , 16/01/2026, ok , Nancia ,    01/12/2026
+
+## Mode_paiement 
+id , nom
+1 , mvola
+2, espece
+
+
+## Type_action
+id , nom
+1 , "VALIDATION MAQUETTE"
+2 , "MODIFICATION_MAQUETTE"
+CREATE TABLE activite (                                     -- journal : non modifiable (F10.5)
+  id           BIGSERIAL PRIMARY KEY,
+  id_projet    BIGINT       NOT NULL REFERENCES projet(id),
+  id_auteur    BIGINT       REFERENCES utilisateur(id),        -- vide = « Système » (F10.4)
+  id_type_action  VARCHAR(50)  NOT NULL,
+  objet_type   VARCHAR(50)  NOT NULL,                          -- type + identifiant, sans clé étrangère :
+  objet_id     BIGINT,                                         -- le journal survit à ce qu'il décrit
+  description  TEXT,
+  cree_le      TIMESTAMPTZ  NOT NULL DEFAULT now()
+);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SMTP signifie Simple Mail Transfer Protocol :
+   Dans ton projet, nous allons utiliser Nodemailer pour communiquer avec un serveur SMTP.
+
+1. Le client clique sur « Mot de passe oublié ».
+                     !
+2. React envoie l'adresse e-mail à Express.
+                     !
+3. Express génère un token de réinitialisation.
+                     !
+4. Nodemailer transmet l'e-mail au serveur SMTP.
+                     !
+5. Le client reçoit le lien de réinitialisation.
+
+
+
+Expéditeur = celui qui envoie.
+Destinataire = celui qui reçoit.
+
+npm install nodemailer
+npm install -D @types/nodemailer
+
+Calendly : tu choisis toi-même un créneau disponible.
+Google Calendar : le rendez-vous est enregistré dans le calendrier de l'équipe.
+
+
+dans typescript :
+const smtpHost = process.env.SMTP_HOST;
+const smtpUser = process.env.SMTP_USER;
+const smtpPass = process.env.SMTP_PASS;
+
+
+TLS
+
+
+
+Une transaction est une opération effectuée pour essayer de transférer de l'argent d'un compte vers un autre.
+
+
+
+
+Classe	Effet
+flex	   Éléments côte à côte
+min-h-screen           	Hauteur minimale = tout l'écran
+p-6	Marge           intérieure (padding)
+gap-4	            Espace entre les enfants
+rounded-xl	       Coins arrondis
+bg-cardinal	        Fond rouge Vorona
+text-white	          Texte blanc
+md:flex-row             	À partir d'un écran moyen, passe en ligne
+hover:opacity-90	     Au survol de la souris
+disabled:opacity-50       	Quand le bouton est désactiv

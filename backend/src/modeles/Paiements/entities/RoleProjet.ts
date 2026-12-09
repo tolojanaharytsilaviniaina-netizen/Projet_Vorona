@@ -1,0 +1,6 @@
+export enum RoleProjet {
+  MAQUETTES = 'MAQUETTES',
+  FRONTEND = 'FRONTEND',
+  BACKEND = 'BACKEND',
+  RESPONSABLE = 'RESPONSABLE',
+}
